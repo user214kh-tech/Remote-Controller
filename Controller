@@ -1,1 +1,25 @@
+local ScriptLibrary = {
+	
+	[1] = { ["LuckyBlock"] = "loadstring(game:HttpGet("https://raw.githubusercontent.com/user214kh-tech/Lucky-Blocks-Battleground-/main/Auto%20Get%20Best%20Weapons"))()" },
+	
+	[2] = { ["Place tittle in here"] = "place script in here" },
+	
+	[3] = { ["Place tittle in here"] = "place script in here" },
+	
+}
 
+game:GetService("Players").LocalPlayer.Chatted:Connect(function(message)
+	-- Matches the format Execute(Title)
+	local title = message:match("^Execute%((.+)%)")
+	
+	if title then
+		-- Search through the numbered slots to find the matching title
+		for _, slot in ipairs(ScriptLibrary) do
+			local url = slot[title]
+			if url and url ~= "" then
+				loadstring(game:HttpGet(url))()
+				break
+			end
+		end
+	end
+end)
