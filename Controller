@@ -1,24 +1,32 @@
 local ScriptLibrary = {
 	
-	[1] = { ["LuckyBlock"] = "https://raw.githubusercontent.com/user214kh-tech/Lucky-Blocks-Battleground-/main/Auto%20Get%20Best%20Weapons" },
+	[1] = { ["luckyblock"] = "https://raw.githubusercontent.com/user214kh-tech/Lucky-Blocks-Battleground-/main/Auto%20Get%20Best%20Weapons" },
 	
-	[2] = { ["Place tittle in here"] = "place URL link in here" },
+	[2] = { ["title2"] = "place URL link in here" },
 	
-	[3] = { ["Place tittle in here"] = "place URL link in here" },
+	[3] = { ["title3"] = "place URL link in here" },
 	
 }
 
 game:GetService("Players").LocalPlayer.Chatted:Connect(function(message)
-	-- This checks for BOTH formats: Execute(Title) OR Execute Title
-	local title = message:match("^Execute%((.+)%)") or message:match("^Execute%s+(.+)")
+	-- Normalize the entire message to lowercase for matching
+	local lowerMessage = message:lower()
+	
+	-- Look for "execute " or "execute(" at the beginning
+	local title = lowerMessage:match("^execute%((.+)%)") or lowerMessage:match("^execute%s+(.+)")
 	
 	if title then
-		-- Search through the numbered slots to find the matching title
+		-- Clean off any extra closing parentheses just in case
+		title = title:gsub("%)", "") 
+		
+		-- Loop through the numbered slots
 		for _, slot in ipairs(ScriptLibrary) do
-			local url = slot[title]
-			if url and url ~= "" then
-				loadstring(game:HttpGet(url))()
-				break
+			for savedTitle, url in pairs(slot) do
+				-- Compare lowercase title names to ensure a perfect match
+				if savedTitle:lower() == title and url ~= "" then
+					loadstring(game:HttpGet(url))()
+					return -- Stop searching once executed
+				end
 			end
 		end
 	end
